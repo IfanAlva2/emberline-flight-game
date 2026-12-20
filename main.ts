@@ -22,6 +22,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// EMBERLINE — Firefighting Seaplane: the loop is scoop water from the lake,
+// climb over the ridge, and drop it on the fire line before the valley burns.
+const GAME_NAME = 'EMBERLINE';
+const GAME_TAGLINE = 'Scoop the lake. Douse the ridge. Save the valley.';
+console.log(`Building dossier for ${GAME_NAME} — ${GAME_TAGLINE}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
